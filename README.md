@@ -13,6 +13,11 @@ The system is built with modularity and scalability in mind:
 - **LLM Engine:** xAI Grok API (`grok-2-latest`) - Generates grounded answers based strictly on retrieved context.
 - **PDF Processing:** PyMuPDF (`fitz`) - Extracts text and identifies tables efficiently.
 
+##Architexture Diagram
+
+<img width="1536" height="1024" alt="ChatGPT Image Jul 23, 2026, 01_04_46 PM" src="https://github.com/user-attachments/assets/abd66b1a-bf51-45d0-ba0e-da7db4b3341c" />
+
+
 ### Pipeline Overview
 1. **Ingestion:** PDF → Text/Table Extraction → Text Cleaning → Header/Paragraph/Table Chunking → Token Splitting (500 tokens, 100 overlap) → BGE Embeddings → ChromaDB.
 2. **Retrieval:** User Question → BGE Embedding → ChromaDB Vector Search (Top-K) → Context Generation.
@@ -84,3 +89,29 @@ For detailed backend API usage, endpoints, and schemas, please refer to [API_DOC
 4. **Streaming Responses:** Implement Server-Sent Events (SSE) in FastAPI and Streamlit to stream the LLM response word-by-word for a better user experience.
 5. **Authentication:** Add user authentication to support multi-tenant usage securely over the web.
 6. **Complex Table Parsing:** Use specialized OCR/Table layout models for dense data tables that standard text extraction misses.
+
+##Screen Shot
+
+USER INTERFACE:
+
+<img width="1917" height="970" alt="Screenshot 2026-07-23 131933" src="https://github.com/user-attachments/assets/669b5ef7-bb29-4624-ac2a-0906cdc6dbe1" />
+
+INGESTING PDF:
+
+<img width="1918" height="971" alt="Screenshot 2026-07-23 131946" src="https://github.com/user-attachments/assets/9c1fddef-872f-4cb9-9ff1-6310dd4332dc" />
+
+READY TO CHAT:
+
+<img width="1918" height="971" alt="Screenshot 2026-07-23 140107" src="https://github.com/user-attachments/assets/4b253358-09d5-4edb-843c-c5c76a98ad0f" />
+
+QUERY WITH IN KNOWLEDGE:
+
+<img width="1918" height="977" alt="Screenshot 2026-07-23 140308" src="https://github.com/user-attachments/assets/f5334bfc-fd7f-4eae-b7a3-bc8e5ac11f5d" />
+
+QUERY NOT IN KNOWLEDGE:
+
+<img width="1918" height="970" alt="Screenshot 2026-07-23 140400" src="https://github.com/user-attachments/assets/e03b0a49-2014-4be3-bbb4-6bb0de790036" />
+
+
+
+
